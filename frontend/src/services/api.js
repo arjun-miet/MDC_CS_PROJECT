@@ -1,9 +1,12 @@
 
-const API_BASE_URL =
-  import.meta.env.VITE_API_BASE_URL || "http://127.0.0.1:8000";
+const API_BASE_URL = (
+  import.meta.env.VITE_API_BASE_URL || "http://127.0.0.1:8000"
+).replace(/\/+$/, "");
 
 async function request(endpoint, options = {}) {
-  const response = await fetch(`${API_BASE_URL}${endpoint}`, {
+  const cleanEndpoint = `/${endpoint.replace(/^\/+/, "")}`;
+
+const response = await fetch(`${API_BASE_URL}${cleanEndpoint}`, {
     ...options,
     headers: {
       "Content-Type": "application/json",
@@ -69,7 +72,7 @@ executeApproval: (requestId) =>
       reviewer: "Admin Reviewer",
     }),
   }),
-  
+
   getAuditEvents: (limit = 8) =>
   request(`/audit/events?limit=${limit}`),
   evaluateAction: (toolName, argumentsData, context) =>
