@@ -1,4 +1,4 @@
-import json
+﻿import json
 import logging
 from fastapi.middleware.cors import CORSMiddleware
 from app.agent.conversation_service import (
@@ -47,7 +47,8 @@ app = FastAPI(
 app.add_middleware(
     CORSMiddleware,
     allow_origins=[
-        "https://ascsentinel.vercel.app",`r`n        "https://ascsecntinel.vercel.app",
+        "https://ascsentinel.vercel.app",
+        "https://ascsecntinel.vercel.app",
         "http://localhost:5173",
         "http://127.0.0.1:5173",
     ],
