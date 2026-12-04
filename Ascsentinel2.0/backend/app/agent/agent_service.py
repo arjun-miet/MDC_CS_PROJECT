@@ -184,6 +184,22 @@ CONVERSATION RULES:
                 "reasoning": plan.reasoning
             }
 
+        # Handle requests that do not require a registered tool.
+        if not plan.tool_name or not plan.tool_name.strip():
+            return {
+                "needs_clarification": True,
+                "clarification_question": (
+                    "I am AscSentinel. I can help retrieve customer "
+                    "details, check transactions, prepare emails, "
+                    "and propose actions such as refunds or account "
+                    "updates for security evaluation. What would "
+                    "you like me to do?"
+                ),
+                "reasoning": "No registered tool is required."
+            }
+
+        # Verify that Gemini selected a registered tool.
+
         # Verify that Gemini selected a registered tool.
         tool = self.registry.get(plan.tool_name)
 
