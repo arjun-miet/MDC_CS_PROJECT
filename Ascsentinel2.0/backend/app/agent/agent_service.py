@@ -188,7 +188,12 @@ CONVERSATION RULES:
         tool = self.registry.get(plan.tool_name)
 
         if tool is None:
-            raise ValueError("Planner selected an unregistered tool")
+            allowed_tools = list(self.registry._tools.keys())
+            raise ValueError(
+                f"Planner selected unregistered tool: "
+                f"{plan.tool_name!r}. "
+                f"Available tools: {allowed_tools}"
+            )
 
         # Validate generated arguments against the real Pydantic schema.
         try:
